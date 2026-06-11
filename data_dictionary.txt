@@ -1,0 +1,98 @@
+DATA DICTIONARY
+
+--------------------------------------------------------------------------------
+DATASET 1: credit_card.csv
+--------------------------------------------------------------------------------
+
+COLUMN          DATA TYPE   DESCRIPTION
+------          ---------   -----------
+Sl_No           Integer     Row identifier
+
+Customer Key    Float       Customer identifier
+                            Relationships: Primary key for this table
+                            Limitations: Values do not represent actual 
+                            account numbers
+
+Avg_Credit_Limit Float      Average credit limit
+                            Relationships: Higher limits often correlate with
+                            Total_Credit_Cards
+                            Limitations: raw dollar figures may not reflect 
+                            real-world ranges 
+
+Total_Credit_Cards Float    Total number of credit cards held by the customer.
+                            Relationships: Related to Avg_Credit_Limit (more
+                            cards may mean higher overall credit exposure)
+                            Limitations: Fractional values
+
+Total_visits_bank Float     Number of times the customer visited a bank branch
+                            Relationships: Inversely related to
+                            Total_visits_online. Customers who visit branches
+                            often tend to use online channels less.
+                            Limitations: Transformed/scaled values
+
+Total_visits_online Float   Number of times the customer accessed online
+                            banking in the observed period.
+                            Relationships: Counterpart to Total_visits_bank;
+                            together they describe the customer's engagement
+                            channel preference.
+                            Limitations: Transformed/scaled values.
+
+Total_calls_made Float      Number of calls made to customer service
+                            Relationships: High call volume may indicate
+                            dissatisfaction account; can
+                            complement both visit columns.
+                            Limitations: Transformed/scaled values.
+
+
+--------------------------------------------------------------------------------
+DATASET 2: diabetes.csv
+--------------------------------------------------------------------------------
+
+COLUMN                    DATA TYPE   DESCRIPTION
+------                    ---------   -----------
+Pregnancies               Float       Number of times the patient has been
+                                      pregnant.
+                                      Relationships: older patients tend to have
+                                      higher pregnancy counts.
+
+Glucose                   Float       Glucose concentration
+                                      Relationships: Strongest predictor of outcome 
+                                      Limitations: Zero values in the original
+                                      dataset are physiologically impossible
+
+BloodPressure             Float       Blood pressure 
+                                      Relationships: Weakly correlated with
+                                      BMI and Age.
+                                      Limitations: Measured only at one point in time.
+
+SkinThickness             Float       skin fold thickness
+                                      Relationships: Positively correlated
+                                      with BMI.
+                                      Limitations: High rate of zero/missing
+                                      values in the original dataset
+
+Insulin                   Float       insulin level
+                                      Relationships: Correlated with Glucose
+                                      Limitations: Largest proportion of
+                                      missing values in the dataset;
+
+BMI                       Float       Body mass index 
+                                      Relationships: Correlated with
+                                      SkinThickness and Pregnancies
+                                      Limitations: BMI does not distinguish 
+                                      fat from muscle mass.
+
+DiabetesPedigreeFunction  Float       Likelihood of
+                                      diabetes based on family history.
+                                      Relationships: Weakly correlated with
+                                      Outcome
+
+Age                       Float       Age in years.
+                                      Relationships: Correlated with
+                                      Pregnancies
+
+Outcome                   Integer     Binary diabetes diagnosis label.
+                                      0 = tested negative, 1 = tested
+                                      positive.
+
+
